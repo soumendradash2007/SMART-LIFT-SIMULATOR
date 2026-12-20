@@ -1,6 +1,6 @@
 # Smart Elevator Simulator (C)
 
-working link -  https://soumendradash2007.github.io/SMART-LIFT-SIMULATOR/ 
+working link -  https://soumendradash2007.github.io/SMART-LIFT-SIMULATOR/ \n
 A terminal elevator simulator written in **pure C** (`elevator.c`, one file, no libraries) that compares four ways of running the same lift:
 
 | Mode | Goal |
