@@ -11,25 +11,6 @@ A terminal elevator simulator written in **pure C** (`elevator.c`, one file, no 
 
 For each mode it prints the **exact stop-by-stop sequence** (who gets out, who gets in, load, time, cost), then reports time saved per person, money saved or spent, and the effect of the three real-world power effects: **counterweight balance, startup surge and standby power**.
 
-## Run in the terminal
-```bash
-gcc -O2 -o elevator elevator.c
-./elevator              # interactive: floors -> people per floor (up/down) -> capacity
-./elevator --demo       # built-in 10-floor scenario
-./elevator --demo 7 --people   # other seed + per-passenger times
-```
-Add `-DUSE_RUPEE_SYMBOL` when compiling to print the rupee sign instead of `Rs`.
-
-## Web app (Streamlit-style, still C)
-`docs/index.html` is a single file: the **same `elevator.c`** compiled to WebAssembly and embedded in the page, with a form-based UI, charts and an animated lift replay. No server, no backend.
-
-Publish it free on GitHub Pages:
-1. Push this folder to a public GitHub repo.
-2. Repo **Settings -> Pages -> Build and deployment -> Deploy from a branch -> `main` / `/docs`**.
-3. Your link: `https://<your-username>.github.io/<repo-name>/`
-
-Rebuild after changing `elevator.c`: `pip install ziglang && ./build_web.sh`
-
 ## Assumptions (edit the `#define`s at the top of `elevator.c`)
 - 10 s per floor, 30 s per stop (door open + boarding + door close), Rs 1 per floor at a balanced load.
 - **Counterweight**: balanced at 45% load. Cost per floor = Rs 1 x (1 + 0.8 x max(0, direction x (load% - 45%))). Empty going down = Rs 1.36, full going up = Rs 1.44, no regeneration.
