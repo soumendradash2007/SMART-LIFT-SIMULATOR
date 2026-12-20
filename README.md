@@ -11,7 +11,7 @@ A terminal elevator simulator written in **pure C** (`elevator.c`, one file, no 
 
 For each mode it prints the **exact stop-by-stop sequence** (who gets out, who gets in, load, time, cost), then reports time saved per person, money saved or spent, and the effect of the three real-world power effects: **counterweight balance, startup surge and standby power**.
 
-## Assumptions (edit the `#define`s at the top of `elevator.c`)
+## Assumptions 
 - 10 s per floor, 30 s per stop (door open + boarding + door close), Rs 1 per floor at a balanced load.
 - **Counterweight**: balanced at 45% load. Cost per floor = Rs 1 x (1 + 0.8 x max(0, direction x (load% - 45%))). Empty going down = Rs 1.36, full going up = Rs 1.44, no regeneration.
 - **Startup surge**: +Rs 0.50 per motor start, so one-floor hops are poor value.
